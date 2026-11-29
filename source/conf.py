@@ -23,6 +23,15 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
 language = 'es'
 
+
+# Logotipo en la cabecera del menú lateral
+html_logo = '_static/img/logo_web.png'
+
+# Mostrar solamente el logotipo
+html_theme_options = {
+    'logo_only': True,
+}
+
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 

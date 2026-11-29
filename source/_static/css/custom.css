@@ -1,3 +1,13 @@
+/*---------------------------*/
+/* Logotipo del menú lateral */
+/*---------------------------*/
+.wy-side-nav-search img.logo {
+    width: 130px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 12px;
+}
+
 /* Títulos principales */
 .rst-content h1 {
     color: #1763A6;
