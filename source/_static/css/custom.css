@@ -1,0 +1,464 @@
+/* Títulos principales */
+.rst-content h1 {
+    color: #1763A6;
+}
+
+/* Títulos de sección */
+.rst-content h2 {
+    color: #16827D;
+}
+
+/* Títulos de subsección */
+.rst-content h3 {
+    color: #8751A3;
+}
+
+/* Títulos de cuarto nivel */
+.rst-content h4 {
+    color: #4B5563;
+}
+
+/* Pie de página personalizado */
+
+.pie-personalizado {
+    text-align: center;
+    padding: 12px 0;
+}
+
+.pie-personalizado p {
+    margin: 4px 0;
+}
+
+.pie-autor {
+    font-weight: 600;
+    font-size: 14px;
+    color: #404040;
+}
+
+.pie-proyecto {
+    font-size: 12px;
+    color: #666666;
+}
+
+.pie-version {
+    font-size: 11px;
+    color: #888888;
+}
+
+
+/* Separación inferior de imágenes específicas */
+
+.rst-content img.imagen-separada {
+    display: block;
+    margin: 0 auto 50px;
+}
+
+/* =========================================
+   TARJETAS DE CONTENIDO
+   ========================================= */
+
+/* Distribución en dos columnas */
+
+.rst-content .tarjetas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    margin: 24px 0 36px;
+}
+
+/* Cada tarjeta */
+
+.rst-content .tarjeta-concepto {
+    min-width: 0;
+}
+
+/* Imágenes */
+
+.rst-content .tarjeta-concepto img.imagen-tarjeta {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 20px;
+    margin: 0 0 14px;
+}
+
+/* Títulos de tarjetas */
+
+.rst-content .tarjeta-concepto p.rubric {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 8px;
+}
+
+/* Descripciones */
+
+.rst-content .tarjeta-concepto p:not(.rubric) {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 800px) {
+    .rst-content .tarjetas-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+
+/* =========================================
+   TABLAS COMPARATIVAS SIN RELLENO
+   ========================================= */
+
+/* Tabla principal */
+.rst-content table.docutils.tabla-comparativa {
+    width: 100%;
+    border: none !important;
+    border-collapse: collapse;
+    box-shadow: none;
+    margin: 20px 0 30px;
+}
+
+/* Eliminar fondos de todas las filas */
+.rst-content table.docutils.tabla-comparativa tr,
+.rst-content table.docutils.tabla-comparativa th,
+.rst-content table.docutils.tabla-comparativa td {
+    background: transparent !important;
+}
+
+/* Celdas y encabezados */
+.rst-content table.docutils.tabla-comparativa th,
+.rst-content table.docutils.tabla-comparativa td {
+    border: none !important;
+    border-bottom: 1px solid #e8e8e8 !important;
+    padding: 12px 10px;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 1rem;
+}
+
+/* Encabezados en negrita */
+.rst-content table.docutils.tabla-comparativa th {
+    font-weight: 700;
+}
+
+/* Eliminar la línea de la última fila */
+.rst-content table.docutils.tabla-comparativa
+tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+
+/* =========================================
+   AJUSTAR TEXTO DE TABLAS COMPARATIVAS
+   ========================================= */
+
+/* Adaptar la tabla al ancho disponible */
+.rst-content table.docutils.tabla-comparativa {
+    width: 100% !important;
+    max-width: 100%;
+    table-layout: fixed;
+}
+
+/* Permitir que el texto ocupe varias líneas */
+.rst-content table.docutils.tabla-comparativa th,
+.rst-content table.docutils.tabla-comparativa td {
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+
+
+/*  =========================================
+   ESTILOS DE PÁRRAFOS
+   ========================================= */
+.rst-content p.rubric {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #8854a0;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   EJEMPLOS DESTACADOS
+   ========================================= */
+
+.rst-content .ejemplo-destacado {
+    background-color: #f0f3fa;
+    border-left: 4px solid #8854a0;
+    border-radius: 10px;
+
+    padding: 22px 26px;
+    margin: 24px 0;
+}
+
+/* Título del ejemplo */
+
+.rst-content .ejemplo-destacado p.rubric {
+    color: #8854a0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 18px;
+}
+
+/* Párrafos */
+
+.rst-content .ejemplo-destacado p:not(.rubric) {
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+/* Lista numerada */
+
+.rst-content .ejemplo-destacado ol {
+    margin-bottom: 0;
+    padding-left: 24px;
+}
+
+
+
+/* =========================================
+   BLOQUES DIDÁCTICOS - ESTILO COMÚN
+   ========================================= */
+
+.rst-content .bloque-didactico {
+    background-color: var(--fondo);
+    border-left: 4px solid var(--borde);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 24px 0;
+}
+
+/* Título */
+.rst-content .bloque-didactico p.rubric {
+    color: var(--borde);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 18px;
+}
+
+/* Párrafos */
+.rst-content .bloque-didactico p:not(.rubric) {
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+/* Listas */
+.rst-content .bloque-didactico ol,
+.rst-content .bloque-didactico ul {
+    margin-bottom: 0;
+}
+
+
+/* Ejemplos resueltos */
+.rst-content .bloque-ejemplo {
+    --fondo: #f0f3fa;
+    --borde: #8854a0;
+}
+
+/* Actividades */
+.rst-content .bloque-actividad {
+    --fondo: #eaf5ec;
+    --borde: #367c4c;
+}
+
+/* Conceptos importantes */
+.rst-content .bloque-concepto {
+    --fondo: #fff7e2;
+    --borde: #b27c19;
+}
+
+/* Retos de programación */
+.rst-content .bloque-reto {
+    --fondo: #f4ecfa;
+    --borde: #8854a0;
+}
+
+
+/* =========================================
+   COMPARACIÓN DE CÓDIGO EN DOS COLUMNAS
+   ========================================= */
+
+/* Contenedor principal */
+.rst-content .comparacion-codigo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+    margin: 24px 0 32px;
+}
+
+/* Tarjetas */
+.rst-content .caso-codigo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    box-sizing: border-box;
+    background: transparent;
+}
+
+/* Título principal */
+.rst-content .caso-codigo > p.rubric {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #222222;
+    margin: 0 0 18px;
+}
+
+/* Eliminar bordes del contenedor de código */
+.rst-content .caso-codigo div[class*="highlight"] {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent;
+}
+
+/* Conservar únicamente el fondo gris */
+.rst-content .caso-codigo .highlight pre {
+    background-color: #f0f0f0;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    max-width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Zona de resultados */
+.rst-content .resultado-codigo {
+    margin-top: auto;
+}
+
+/* Etiqueta Resultado */
+.rst-content .resultado-codigo p.rubric {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #666666;
+    margin-bottom: 8px;
+}
+
+/* Valor obtenido */
+.rst-content .valor-resultado p {
+    color: #168574;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+/* Descripción inferior */
+.rst-content .caso-codigo > p:last-child {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 760px) {
+    .rst-content .comparacion-codigo {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   TARJETAS DE TIPOS DE DATOS PYTHON (Unidad 2)
+   ========================================= */
+
+/* Cuadrícula de dos columnas */
+.rst-content .tipos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 24px 0 32px;
+}
+
+/* Diseño de cada tarjeta */
+.rst-content .tarjeta-tipo {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #dddddd;
+    border-radius: 20px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+/* Etiqueta int, float, str, bool */
+.rst-content .tipo-etiqueta {
+    margin-bottom: 18px;
+}
+
+.rst-content .tipo-etiqueta p {
+    margin: 0;
+}
+
+.rst-content .tipo-etiqueta code {
+    display: inline-block;
+    background: #f3f3f3;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 1.05rem;
+    color: #222222;
+}
+
+/* Título de la tarjeta */
+.rst-content .tarjeta-tipo > p.rubric {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #222222;
+    margin: 0 0 20px;
+}
+
+/* Valor destacado */
+.rst-content .tipo-valor p {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 16px;
+}
+
+/* Descripción inferior */
+.rst-content .tipo-descripcion p {
+    font-size: 0.95rem;
+    color: #666666;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Colores de los cuatro valores */
+.rst-content .tarjeta-tipo:nth-child(1) .tipo-valor p {
+    color: #3478c8;
+}
+
+.rst-content .tarjeta-tipo:nth-child(2) .tipo-valor p {
+    color: #168574;
+}
+
+.rst-content .tarjeta-tipo:nth-child(3) .tipo-valor p {
+    color: #b77b2d;
+}
+
+.rst-content .tarjeta-tipo:nth-child(4) .tipo-valor p {
+    color: #9358c5;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 760px) {
+    .rst-content .tipos-grid {
+        grid-template-columns: 1fr;
+    }
+}

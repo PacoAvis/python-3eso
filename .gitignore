@@ -1,0 +1,21 @@
+
+# Archivos del sistema macOS
+.DS_Store
+
+# Entorno virtual de Python
+.venv/
+
+# Configuración local de Visual Studio Code
+.vscode/
+
+# Archivos generados por Sphinx
+/build/
+/source/_build/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Variables de entorno
+.env

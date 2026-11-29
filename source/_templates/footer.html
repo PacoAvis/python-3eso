@@ -1,0 +1,22 @@
+
+{% extends "!footer.html" %}
+
+{% block contentinfo %}
+
+<div class="pie-personalizado">
+
+    <p class="pie-autor">
+        {{ footer_author|e }}
+    </p>
+
+    <p class="pie-proyecto">
+        {{ footer_project|e }}
+    </p>
+
+    <p class="pie-version">
+        Versión {{ footer_version|e }}
+    </p>
+
+</div>
+
+{% endblock %}
