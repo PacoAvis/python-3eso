@@ -852,3 +852,100 @@ Los siguientes programas integran los conceptos estudiados hasta ahora. Puedes e
     print()
     print("Tiempo de funcionamiento:", horas, "horas")
     print("Energía consumida:", round(energia, 2), "Wh")
+
+
+Proyecto de continuidad: misión Marte 2.0
+------------------------------------------
+
+.. image:: _static/img/unidad1/Rover.png
+    :align: center
+    :scale: 50%
+    :class: imagen-separada
+
+En el tema anterior simulamos los movimientos de un robot explorador utilizando únicamente mensajes de texto.
+
+Ahora vamos a mejorar aquel programa incorporando variables, entrada de datos y operaciones matemáticas.
+
+.. container:: bloque-didactico bloque-actividad
+
+  .. rubric:: Objetivo
+
+  Desarrollar un programa que permita configurar una misión de exploración y calcular información sobre el desplazamiento del robot.
+
+  El programa utilizará un modelo simplificado en el que el consumo de batería será proporcional a la distancia recorrida.
+
+  .. code-block:: python
+
+    # =====================================
+    # MISIÓN MARTE 2.0
+    # Sistema de planificación de una misión
+    # =====================================
+
+    # Constantes del sistema
+
+    BATERIA_INICIAL = 100
+    CONSUMO_POR_METRO = 0.5
+
+    # Entrada de datos
+
+    print("=" * 35)
+    print("       CENTRO DE CONTROL")
+    print("=" * 35)
+
+    nombre = input("Nombre del robot: ")
+    velocidad = float(input("Velocidad del robot (m/s): "))
+
+    tramo1 = float(input("Distancia del primer tramo (m): "))
+    tramo2 = float(input("Distancia del segundo tramo (m): "))
+    tramo3 = float(input("Distancia del tercer tramo (m): "))
+
+    # Cálculo de la distancia total
+
+    distancia_total = tramo1 + tramo2 + tramo3
+
+    # Cálculo del tiempo de desplazamiento
+
+    tiempo_total = distancia_total / velocidad
+
+    # Cálculo del consumo de batería
+
+    consumo = distancia_total * CONSUMO_POR_METRO
+
+    bateria = BATERIA_INICIAL
+    bateria -= consumo
+
+    # Informe final
+
+    print()
+    print("=" * 35)
+    print("        INFORME DE MISIÓN")
+    print("=" * 35)
+
+    print("Robot:", nombre)
+    print("Velocidad:", velocidad, "m/s")
+    print("Distancia total:", distancia_total, "m")
+    print("Tiempo estimado:", round(tiempo_total, 2), "s")
+    print("Consumo:", round(consumo, 2), "puntos porcentuales")
+    print("Batería restante:", round(bateria, 2), "%")
+
+    print()
+    print("Planificación finalizada")
+
+  .. rubric:: Limitaciones del programa
+
+  Nuestro programa todavía presenta algunos problemas:
+
+  * No comprueba si el usuario introduce una velocidad igual a cero.
+  * No comprueba si las distancias son negativas.
+  * No detecta si el robot dispone de suficiente batería.
+  * No evita que la batería pueda añcanzar valores negativos.
+  * No toma decisiones sobre la viabilidad de la misión.
+
+  Por ahora, introduce velocidades positivas y distancias no negaticas cuya suma no supere los 200 metros.
+
+  El consumo de 0.5 puntos porcentuales por metro es un valor ficticio para la simulación, no es una característica de un robot real.
+
+  Resolveremos varas de estas limitaciones en el siguiente tema, cuando aprendamos a utilizar los condicionales.
+
+Ejercicios propuestos
+-----------------------

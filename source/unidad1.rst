@@ -321,6 +321,58 @@ Comentarios multilinea
   '''
   print ("Despegando!!!")
 
+Ejemplo práctico: misión de exploración en Marte
+-------------------------------------------------
+
+.. image:: _static/img/unidad1/Rover.png
+    :align: center
+    :scale: 50%
+    :class: imagen-separada
+
+Imagina que formas parte de un equipo de ingeniería encargado de programar un robot explorador para una misión en Marte.
+
+Antes de coontrolar sus motores y sus sensores reales, vamos a simular las diferentes acciones que realizará utilizanfo mensajes de texto.
+
+.. code-block:: python
+
+  # MISIÓN MARTE
+  # Simulación de un robot explorador
+
+  print("==============================")
+  print("       MISIÓN MARTE")
+  print("==============================")
+  print()
+
+  # Información inicial
+
+  print("Robot: Rover 01")
+  print("Batería:", 100, "%")
+  print("Estado: operativo")
+  print()
+
+  # Preparación del robot
+
+  print("Iniciando sistema...")
+  print("Activando sensores...")
+  print("Comprobando motores...")
+  print()
+
+  # Secuencia de movimientos
+
+  print("1. Avanzar 5 metros")
+  print("2. Girar a la derecha")
+  print("3. Avanzar 3 metros")
+  print("4. Girar a la izquierda")
+  print("5. Detener robot")
+  print()
+
+  # Finalización de la misión
+
+  print("Recogiendo muestra del terreno")
+  print("Enviando información a la base")
+  print("Misión finalizada")
+
+
 Ejercicios propuestos
 ----------------------
 Realiza cada ejercicio en un archivo de Python independiente. Utiliza nombres descriptivos, comentarios cuando sean necesarios y una presentación clara de los resultados.
