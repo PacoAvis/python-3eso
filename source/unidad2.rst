@@ -953,17 +953,50 @@ Realiza cada ejercicio en un archivo ``.py`` independiente. Utiliza nombre de va
 
 .. tip:: Plantilla básica de un programa:
 
-.. code-block:: python
+  .. code-block:: python
 
-  # Nombre y descripción del programa
+    # Nombre y descripción del programa
 
-  # Constantes
+    # Constantes
 
-  # Entrada de datos
+    # Entrada de datos
 
-  # Procesamiento de la información
+    # Procesamiento de la información
 
-  # Salida de resultados
+    # Salida de resultados
 
+.. container:: bloque-didactico bloque-actividad
 
+  **U02-01. Ficha personal interactiva**
+  
+  Crea un programa que solicite al usuario su nombre, edad, localidad y afición favorita. Muestra una ficha personal con los datos introducidos.
 
+.. container:: bloque-didactico bloque-actividad
+
+  **U02-02. Calculadora básica**
+  
+  Solicita dos números decimales y muestra su suma, resta, multiplicación y división. Supón que el segundo número es distinto de cero.
+
+.. container:: bloque-didactico bloque-actividad
+
+  **U02-03. Área y perímetro de un rectángulo**
+  
+  Solicita la base y la altura de un rectángulo, expresadas en centímetros. Calcula y muestra su área y su perímetro, indicando las unidades correspondientes.
+
+.. container:: bloque-didactico bloque-actividad
+
+  **U02-04. Conversor de temperatura**
+  
+  Solicita una temperatura en grados Celsius y calcula su equivalente en grados Fahrenheit y kelvin. Utiliza las relaciones F = C × 9/5 + 32 y K = C + 273.15.
+
+.. container:: bloque-didactico bloque-actividad
+
+  **U02-05. Precio de una compra**
+  
+  Solicita el precio de un producto y la cantidad de unidades adquiridas. Calcula el importe total y muéstralo en euros con dos cifras decimales.
+
+.. container:: bloque-didactico bloque-actividad
+
+  **U02-06. Edad futura**
+  
+  Solicita la edad actual del usuario y muestra qué edad tendrá dentro de 5, 10 y 20 años.
