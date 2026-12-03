@@ -470,7 +470,7 @@ Tabla de operadores
       - 10 ** 3
       - 1000    
 
-Operaciones con varaibles
+Operaciones con variables
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 No es necesario escribir directamente los números dentro de una operación. Podemos usar variables.
 
@@ -501,3 +501,354 @@ No es necesario escribir directamente los números dentro de una operación. Pod
 
 Operadores de asignación 
 -------------------------
+Ya hemos visto que usar el operardor ``=`` sirve para asignar valores a las variables, ya sea de manera directa o como resultado de operaciones matemáticas.
+Python también permite combinar la asignación con diferentes operaciones matemáticas cuando involucran a una única variable, así nos encontramos con la siguiente tabla de equivalencias:
+
+En cada ejemplo suponemos que ``x`` tiene inicialmente el valor ``10``.
+
+.. list-table::
+    :widths: 30 30 30 30
+    :header-rows: 1
+    :class: tabla-comparativa
+
+    * - **Operador**
+      - **Ejemplo**
+      - **Equivalencia**
+      - **Resultado**
+    * - ``=``
+      - ``x = 5`` 
+      - ``x = 5``
+      - 5
+    * - ``+=``
+      - ``x += 5`` 
+      - ``x = x + 5``
+      - 15
+    * - ``-=``
+      - ``x -= 5`` 
+      - ``x = x - 5``
+      - 5
+    * - ``*``
+      - ``x *= 5`` 
+      - ``x = x * 5``
+      - 50
+    * - ``/``
+      - ``x /= 5`` 
+      - ``x = x /5``
+      - 2.0
+    * - ``//``
+      - ``x //= 3`` 
+      - ``x = x // 3``
+      - 3
+    * - ``%``
+      - ``x %= 3`` 
+      - ``x = x // 3``
+      - 1
+    * - ``**``
+      - ``x **= 2`` 
+      - ``x = x ** 2``
+      - 100
+
+.. container:: bloque-didactico bloque-ejemplo
+
+  .. rubric:: Ejemplo : contador de movimientos
+
+  Este mecanismo será muy utilizado cuando estuiemos los bucles y cuando programemos pulsadores, contadores y sensores en MicroPython.
+
+  .. code-block:: python
+
+    # Contador de movimientos
+    movimientos = 0
+    movimientos += 1
+    movimientos += 1
+    movimiento += 1
+
+    print("Movimientos realizados:", movimientos) 
+
+
+Entrada de datos: ``input()``
+------------------------------
+Hasta ahora, los valores de nuestras variables estaban definidos directamente dentro del programa, bien de forma directa o bien como resultado de operaciones aritméticas.
+
+.. code-block:: python
+
+  nombre = "Rover"
+  velocidad = 2.5
+  bateria -= 10
+
+La función ``input()`` permite solicitar información al usuario mientras el programa se está ejecutando.
+
+Funcionamiento de ``input()``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+  nombre = input("Introduce tu nombre: ")
+  print("Hola,", nombre)
+
+El problema de ``input()``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+La función ``input()`` **siempre devuelve una cadena de texto (** ``str`` **)**, aunque el usuario introduzca un número.
+
+.. code-block:: python
+
+  edad = input("Introduce tu edad: ")
+  print(type(edad))
+
+Esto puede producir resultados inesperados:
+
+.. code-block:: python
+
+  numero1 = input ("Primer número: ")
+  numero2 = input ("Segundo número:")
+
+  resultado = numero1 + numero2
+
+  print(resultado)
+
+.. warning:: Lo que acaba de ocurrir es que no se han sumado dos números sino que se han unido dos cadenas de texto.
+
+Conversión de tipos de datos
+-----------------------------
+
+Python dispone de funciones que permiten convertir un valor de un tipo a otro.
+
+Esto se conoce como conversión de tipos o `casting`.
+
+.. list-table::
+    :widths: 30 30 30 30
+    :header-rows: 1
+    :class: tabla-comparativa
+
+    * - **Función**
+      - **Conversión**
+      - **Ejemplo**
+      - **Resultado**
+    * - ``int()``
+      - Número entero 
+      - ``int("25")``
+      - ``25``
+    * - ``float()``
+      - Número decimal
+      - ``float("2.5")``
+      - ``2.5``
+    * - ``str()``
+      - Cadena de texto
+      - ``str(25)``
+      - ```"25"``
+    * - ``bool()``
+      - Valor booleano
+      - ``bool(1)``
+      - ``True``
+
+
+.. container:: bloque-didactico bloque-concepto
+
+  .. rubric:: Conversión de enteros: ``int()``
+
+  .. code-block:: python
+
+   texto = "25"
+
+   numero = int(texto)
+   print (numero)
+   print(type(numero))
+  
+  Podemos combinar ``int()`` e ``input()`` en una instrucción:
+
+  .. code-block:: python
+
+    edad = int(input("Introduce tu edad: "))
+    print ("El próximo año tendrás", edad+1, "años")
+
+
+
+.. container:: bloque-didactico bloque-concepto
+
+  .. rubric:: Conversión a números decimales: ``float()``
+
+  Utilizaremos ``float()`` cuando la magnitud introducida pueda contener decimales: temperatura, velocidad, distancia, voltaje, peso, etc.
+
+  .. code-block:: python
+    
+    temperatura = float(input("Introduce la temperatura: "))
+    print("Temperatura registrada:", temperatura, "grados")
+
+
+.. container:: bloque-didactico bloque-concepto
+
+  .. rubric:: Conversión a texto: ``str()``
+
+  En ocasiones necesitamos convertir un número en una cadena de texto.
+
+  .. code-block:: python
+    
+    numero_serie = 25
+    identificador = "ROVER-" + str(numero_serie)
+    print(identificador)
+
+
+.. container:: bloque-didactico bloque-concepto
+
+  .. rubric:: Conversión a booleanos: ``bool()``
+  
+  En los siguientes ejemplos, el número cero y las cadenas vacías se convierten en ``False``. Los números distintos de cero y las cadenas no vacías se convierten en ``True``.
+
+  .. code-block:: python
+    
+   print(bool(0))
+   print(bool(1))
+   print(bool(25))
+   print(bool(""))
+   print(bool("Hola"))
+
+
+Presentación de resultados
+---------------------------
+Un buen programa no solamente realiza cálculos correctamente. También presenta sus resultados de manera comprensible.
+
+.. container:: bloque-didactico bloque-concepto
+
+  .. rubric:: Mostrar textos y variables
+  
+  La forma más sencilla es separar los elementos mediante comas dentro de ``print()``.
+
+  .. code-block:: python
+    
+    nombre = "Rover"
+    distancia = 12.5
+
+    print("Robot:", nombre)
+    print("Distancia recorrida:", distancia,"metros")
+
+
+.. container:: bloque-didactico bloque-concepto
+
+  .. rubric:: Concatenación de cadenas
+  
+  El operador ``+`` permite unir cadenas de texto
+
+  .. code-block:: python
+    
+    nombre = "Rover"
+    modelo = "X1"
+
+    identificador = nombre + "-" + modelo
+    print(identificador)
+
+  También podemos repetir un texto utilizando el operador ``*`` y un número entero.
+
+  .. code-block:: python
+    
+    print("=" * 25)
+    print("CENTRO DE CONTROL")
+    print("=" * 25)
+
+
+.. container:: bloque-didactico bloque-concepto
+
+  .. rubric:: Cadenas formateadas: f-strings
+  
+  Las f-strings permiten introducir variables directamente dentro de la cadena. 
+
+  Para utilizarlas, escribimos una ``f`` antes de las comillas y colocamos las variables entre llaves.
+
+  .. code-block:: python
+    
+    nombre = "Rover"
+    bateria = 85
+
+    print(f"El robot {nombre} tiene un {bateria}% de bateria")
+
+
+.. container:: bloque-didactico bloque-concepto
+
+  .. rubric:: Redondear los resultados
+  
+  Al utilizar cálculos con decimales podemos obtener resultados con más cifras de las necesarias.
+
+  .. code-block:: python
+    
+    resultado = 10 / 3
+
+    print(resultado)
+    print(round(resultado,2))
+
+  El segundo argumento de ``round()`` indica el número de posiciones decimales al que queremos redondear.
+
+  Si necesitas mostrar siempre exactamente dos cifras decimales. podemos utilizar una f-string:
+
+  .. code-block:: python
+
+    voltaje = 3.3
+
+    print(f"Voltaje: {voltaje:.2f} V")
+  
+  Esta técnica será útil para presentar mediciones de sensores.
+
+Ejemplos prácticos
+--------------------
+
+Los siguientes programas integran los conceptos estudiados hasta ahora. Puedes ejecuatarlos en Thonny, modificar sus valores y observar cómo cambian los resultados.
+
+.. container:: bloque-didactico bloque-ejemplo
+
+  .. rubric:: Conversor de distancia
+
+  .. code-block:: python
+    
+    # Entrada de datos
+    metros = float(input("Distancia en metros: "))
+    
+    # Procesamiento
+    
+    centimetros = metros * 100
+    milimetros = metros * 1000
+    
+    # Salida de resultados
+    print()
+    print("CONVERSIÓN DE DISTANCIA")
+    print("Metros:", metros)
+    print("Centímetros:", centimetros)
+    print("Milímetros:", milimetros)
+
+
+
+.. container:: bloque-didactico bloque-ejemplo
+
+  .. rubric:: Consumo enerégito de un dispositivo
+  
+  La energía consumida por un dispositivo que funciona a potencia constante puede calcularse mediante:
+
+  .. math::
+
+   E = P \cdot t
+
+  Donde:
+
+  - :math:`E` es la energía en vatios hora (Wh).
+
+  - :math:`P` es la potencia en vatios (W).
+
+  - :math:`t` es el tiempo en horas (h).
+  
+
+  .. code-block:: python
+    
+    print("CALCULADORA DE ENERGÍA")
+
+    # Entrada de datos
+
+    potencia = float(input("Potencia del dispositivo (W): "))
+    minutos = float(input("Tiempo de funcionamiento (min): "))
+
+    # Procesamiento
+
+    horas = minutos / 60
+    energia = potencia * horas
+
+    # Salida de resultados
+
+    print()
+    print("Tiempo de funcionamiento:", horas, "horas")
+    print("Energía consumida:", round(energia, 2), "Wh")
