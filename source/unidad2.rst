@@ -949,3 +949,21 @@ Ahora vamos a mejorar aquel programa incorporando variables, entrada de datos y 
 
 Ejercicios propuestos
 -----------------------
+Realiza cada ejercicio en un archivo ``.py`` independiente. Utiliza nombre de variables descriptivos, organiza el código mediante comentarios y muestra los resultados acompañados de sus unidades cuando corresponda.
+
+.. tip:: Plantilla básica de un programa:
+
+.. code-block:: python
+
+  # Nombre y descripción del programa
+
+  # Constantes
+
+  # Entrada de datos
+
+  # Procesamiento de la información
+
+  # Salida de resultados
+
+
+
