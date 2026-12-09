@@ -55,7 +55,7 @@ Acamos de crear cuatro variables que contienen diferentes tipos de información.
 
 Crear una variable 
 ~~~~~~~~~~~~~~~~~~~~~
-Para creear una variable utilizamos el operador de asignación ``=``.
+Para crear una variable utilizamos el operador de asignación ``=``.
 
 .. code-block:: python
 
@@ -164,7 +164,7 @@ Python establece determinadas reglas para nombrar las variables.
 
 Un nombre de variable:
 
-* Puede contenr letras, números y guiones bajos ``_``.
+* Puede contener letras, números y guiones bajos ``_``.
 * No puede comenzar por un número.
 * No puede contener espacios.
 * No puede ser una palabra reservada del lenguaje.
@@ -236,7 +236,7 @@ Cuando una variable necesita varias palabras para definirla, utilizaremos minús
 
 Las constantes
 ~~~~~~~~~~~~~~~
-En ocasiones necetiamos almacenar valores que no deberías modificarse durante la ejecución del programa.
+En ocasiones necesitamos almacenar valores que no deberían modificarse durante la ejecución del programa.
 
 Por convención, en Python esccribimos sus nombres utilizando mayúsculas.
 
@@ -251,7 +251,7 @@ Tipos de datos
 ---------------
 No toda la información que utiliza un programa es del mismo tipo. Podemos almacenar números enteros, números decimales, textos o valores que representan si algo es verdadero o falso.
 
-Durante estos apuntos trabajaremos inicialmente con cuatro tiposd e datos fundamentales.
+Durante estos apuntes trabajaremos inicialmente con cuatro tipos de datos fundamentales.
 
 
 .. container:: tipos-grid
@@ -392,7 +392,7 @@ Representan únicamente dos valores:
     obstaculo_detectado = False
     alarma_activada = False
 
-Los valores booleanos se escriben sin comillas y con la primera letra en mayúscula.
+Los valores booleanos se escriben sin comillas y con la **primera letra en mayúscula**.
 
 Serán fundamentales cuando estudiemos los condicionales y cuando necesitemos representar el estado de sensores y actuadores.
 
@@ -428,7 +428,7 @@ Python es un lenguaje de tipado dinámico. Esto quiere decir que una variable pu
 
 Operadores aritméticos
 ------------------------
-Los operadores arirméticos permite realizaar cálculos matemáticos.
+Los operadores arirméticos permite realizar cálculos matemáticos.
 
 Tabla de operadores
 ~~~~~~~~~~~~~~~~~~~~
@@ -479,7 +479,7 @@ No es necesario escribir directamente los números dentro de una operación. Pod
     velocidad = 2
     tiempo = 15
 
-    distancia = vlocidad * tiempo
+    distancia = velocidad * tiempo
 
     print("Distancia recorrida:", distancia, "metros")
 
@@ -489,7 +489,7 @@ No es necesario escribir directamente los números dentro de una operación. Pod
 
    Vamos a ver un ejemplo donde aplicamos los operadores de división entera ``//`` y módulo ``%``.
 
-   El ejemplo consite en un conversión de tiempo. Imagina que un sensor ha estado funcionando durante 145 segundos y queremos expresar ese tiempo en minutos y segundos.
+   El ejemplo consiste en una conversión de tiempo. Imagina que un sensor ha estado funcionando durante 145 segundos y queremos expresar ese tiempo en minutos y segundos.
 
    .. code-block:: python
 
@@ -613,7 +613,7 @@ Conversión de tipos de datos
 
 Python dispone de funciones que permiten convertir un valor de un tipo a otro.
 
-Esto se conoce como conversión de tipos o `casting`.
+Esto se conoce como conversión de tipos o **casting**.
 
 .. list-table::
     :widths: 30 30 30 30
@@ -749,7 +749,7 @@ Un buen programa no solamente realiza cálculos correctamente. También presenta
 
   .. rubric:: Cadenas formateadas: f-strings
   
-  Las f-strings permiten introducir variables directamente dentro de la cadena. 
+  Las **f-strings** permiten introducir variables directamente dentro de la cadena. 
 
   Para utilizarlas, escribimos una ``f`` antes de las comillas y colocamos las variables entre llaves.
 
