@@ -816,7 +816,7 @@ Los siguientes programas integran los conceptos estudiados hasta ahora. Puedes e
 
 .. container:: bloque-didactico bloque-ejemplo
 
-  .. rubric:: Consumo enerégito de un dispositivo
+  .. rubric:: Consumo energético de un dispositivo
   
   La energía consumida por un dispositivo que funciona a potencia constante puede calcularse mediante:
 
@@ -1000,3 +1000,58 @@ Realiza cada ejercicio en un archivo ``.py`` independiente. Utiliza nombre de va
   **U02-06. Edad futura**
   
   Solicita la edad actual del usuario y muestra qué edad tendrá dentro de 5, 10 y 20 años.
+
+.. container:: bloque-didactico bloque-actividad
+
+  **U02-07. Media de tres mediciones**
+  
+  Solicita tres valores de temperaturas registrados por un sensor. Calcula la media de las trees mediciones y muestra un informe que incluya los valores originales y la media redondeada a dos decimales.
+
+.. container:: bloque-didactico bloque-actividad
+
+  **U02-08. Descuento en una tienda**
+  
+  Solicita el precio original de un producto y su porcentaje de descuento. Calcula el importe descontado y el importe final.
+
+.. container:: bloque-didactico bloque-actividad
+
+  **U02-09. Velocidad Media**
+  
+  Solicita la distancia recorrida por un robot en metros y el tiempo empleado en segundos. CAlcula su velocidad media en metros por segundo y kilómetros por hora. Utiliza un tiempo mayor que cero y la equivalencia 1 m/s = 3.6 km/h.
+
+.. container:: bloque-didactico bloque-actividad
+
+  **U02-10. Autonomía de una batería**
+  
+  Solicita la capacidad de una batería en mAh y el consumo de corriente de un dispositivo en mA. Estima la autonomía ideal en horas y minutos suponiendo un consumo constante, una corriente positiva y que toda la capacidad nominal está disponible.
+
+.. container:: bloque-didactico bloque-actividad
+
+  **U02-11. Distribución de componentes**
+  
+  Disponemos de una cantidad determinada de sensores y queremos repartirlos en kits que contengan el mismo número de sensores. Solicita la cantidad disponible y el número de sensores por kit. Calcula cuántos kits completos pueden prepararse y cuántos sensores sobran. Supón que cada kit contiene al menos un sensor.
+
+.. container:: bloque-didactico bloque-actividad
+
+  **U02-12. Coste de fabricación**
+  
+  Solicita el precio de una placa ESP32, el precio unitario de los sensores, la cantidad de sensores y el coste de los demás componente. Calcula el coste de fabricar un dispositivo y el coste de fabricar diez dispositivos idénticos.
+
+.. container:: bloque-didactico bloque-reto
+
+  **U02-13. Sistema de coordenadas**
+  
+  Un robot comienza en una posición inicial introducida por el usuario. Solicita cuatro distancias no negativas correspondientes a desplazamientos hacia el norte, este, sur y oeste. Calcula su posición final y la distancia total recorrida.
+
+.. container:: bloque-didactico bloque-reto
+
+  **U02-014. Depósito inteligente**
+  
+  Solicita la capacidad máxima de un depósito en litros, la cantidad inicial de agua, el volumen añadido y el volumen extraído. Calcula la cantidad final de agua, el porcentaje de llenado y el espacio disponible. Supón que los datos son coherentes y el depósito no se desborda.
+
+.. container:: bloque-didactico bloque-reto
+
+  **U02-015. Robot explorador de Marte**
+  
+  Diseña un programa que solicite el nombre de un robot, su posición inicial, las distancias recorridas hacia el norte y hacia el este, su velocidad constante y el consumo de batería por metro. Calcula la posición final, la distancia recorrida, la distancia en linea recta desde el punto de partida, el tiempo de movimiento y la batería restante. Utiliza el teorema de Pitágoras y recuerda que una raíz cuadrada puede expresarse como una potencia de exponente 0.5. Supón que comienza con la batería al 100%, que la velocidad es positiva y que dispone de energía suficiente.
+

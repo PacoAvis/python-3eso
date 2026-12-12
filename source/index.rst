@@ -13,7 +13,7 @@ Python y ESP32 - Laboratorio de Robótica
 
    Primeros pasos con Python <unidad1>
    Variables y tratamiento de datos <unidad2>
-   Estructuras de decisión  <unidad3>
+   Condicionales y toma de decisiones  <unidad3>
 
 .. toctree::
    :maxdepth: 2
