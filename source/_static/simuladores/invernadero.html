@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de invernadero inteligente</title>
+<style>
+:root {color-scheme:light dark;--bg:#fff;--fg:#17283c;--muted:#52647a;--line:#d6dfe8;--panel:#f3f6fa;--active:#e1f3eb;--accent:#12694c}
+@media(prefers-color-scheme:dark){:root{--bg:#182331;--fg:#e8eef5;--muted:#b3c2d1;--line:#425366;--panel:#233344;--active:#244b40;--accent:#93e5c4}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,sans-serif}main{padding:8px}h1{font-size:1.25rem;margin:0 0 4px}p{margin:0 0 8px}.muted{color:var(--muted);font-size:.82rem}.layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;align-items:start}.panel{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px}svg{display:block;width:100%;height:auto;border-radius:8px}.control{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;margin-top:8px;font-weight:600}output{font-size:1.1rem;font-variant-numeric:tabular-nums}input[type=range]{width:100%;margin:7px 0 3px;accent-color:var(--accent);cursor:pointer}.scale{display:flex;justify-content:space-between;font-size:.73rem;color:var(--muted)}.states{margin-top:10px;background:var(--panel);padding:6px 9px;border-radius:8px}.state{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 0}.state+.state{border-top:1px solid var(--line)}.state strong{font-size:.82rem;color:var(--muted)}.state.on strong{color:var(--accent)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#87919d;margin-right:5px}.on .dot{background:#20a66b}.code{font:clamp(11px,1.55vw,13px)/1.43 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;background:var(--panel);border-radius:8px;margin:8px 0;padding:5px 0}.code span{display:block;padding:1px 5px;border-left:3px solid transparent}.code code{font:inherit;white-space:inherit}.code .active{background:var(--active);border-left-color:var(--accent);font-weight:600}.code .comment{color:var(--muted)}button{font:inherit;font-size:.8rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 8px;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #3478c4;outline-offset:3px}.note{margin:8px 0 0}@media(max-width:480px){.layout{grid-template-columns:minmax(0,1fr)}main{padding:6px}.code{font-size:12px}}@media(prefers-reduced-motion:no-preference){#fan.active{animation:spin 1s linear infinite;transform-origin:290px 101px}@keyframes spin{to{transform:rotate(360deg)}}} 
+</style>
+</head>
+<body><main>
+<!--<h1>Invernadero inteligente</h1>-->
+<p class="muted">Modifica las mediciones y observa qué actuadores se activan y qué bloques de Python se ejecutan.</p>
+<div class="layout">
+<section class="panel" aria-label="Simulación del invernadero">
+<svg viewBox="0 0 360 236" role="img" aria-labelledby="scene-title scene-desc">
+<title id="scene-title">Invernadero automatizado</title><desc id="scene-desc">Invernadero con plantas, ventilador, calefactor y sistema de riego. Los dispositivos cambian según la temperatura y la humedad.</desc>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b5dded"/><stop offset="1" stop-color="#eef5d9"/></linearGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#e8fbef" stop-opacity=".72"/><stop offset="1" stop-color="#a9d8bd" stop-opacity=".28"/></linearGradient>
+<linearGradient id="soil" x2="0" y2="1"><stop stop-color="#91684b"/><stop offset="1" stop-color="#60422d"/></linearGradient>
+<linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#8bc45b"/><stop offset="1" stop-color="#287a4a"/></linearGradient>
+<radialGradient id="heatglow"><stop stop-color="#f9a53b" stop-opacity=".55"/><stop offset="1" stop-color="#f9a53b" stop-opacity="0"/></radialGradient>
+<g id="plant"><path d="M0 0 Q-3 -28 0 -62" stroke="#347743" stroke-width="3" fill="none"/><path d="M0 -19 Q-32 -19 -28 -42 Q-8 -44 0 -19 M0 -32 Q26 -54 31 -40 Q24 -24 0 -32 M0 -48 Q-22 -54 -14 -71 Q1 -68 0 -48 M0 -57 Q7 -80 20 -72 Q19 -58 0 -57" fill="url(#leaf)" stroke="#347743" stroke-width=".8"/></g>
+</defs>
+<rect width="360" height="236" rx="8" fill="url(#sky)"/>
+<circle cx="309" cy="30" r="18" fill="#ffe39a"/>
+<path d="M0 140 Q50 83 105 130 T215 119 T360 125 V236 H0Z" fill="#8ebc8b" opacity=".55"/>
+<rect y="195" width="360" height="41" fill="#9aa77e"/>
+<path d="M17 203 V76 L180 13 L343 76 V203Z" fill="url(#glass)" stroke="#37675c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M17 76 H343 M180 13 V76 M98 45 V203 M262 45 V203" stroke="#68988c" stroke-width="2" opacity=".7" fill="none"/>
+<path d="M28 80 L85 57 M108 72 L160 49 M270 74 L310 58" stroke="#fff" stroke-width="4" opacity=".35"/>
+<rect x="29" y="178" width="302" height="24" rx="3" fill="url(#soil)" stroke="#694e37"/>
+<rect id="wet-soil" x="30" y="178" width="300" height="10" rx="2" fill="#3e5143" opacity=".18"/>
+<use href="#plant" transform="translate(81 180) scale(.8)"/><use href="#plant" transform="translate(145 180) scale(.94)"/><use href="#plant" transform="translate(208 180) scale(.83)"/><use href="#plant" transform="translate(270 180) scale(.72)"/>
+<g id="heater-glow" opacity="0"><ellipse cx="47" cy="150" rx="47" ry="44" fill="url(#heatglow)"/><path d="M36 144 q-7 -8 0 -15 q7 -8 0 -15 M47 144 q-7 -8 0 -15 q7 -8 0 -15 M58 144 q-7 -8 0 -15 q7 -8 0 -15" stroke="#e98a2d" stroke-width="2" fill="none"/></g>
+<rect x="30" y="146" width="33" height="29" rx="4" fill="#e6e9e5" stroke="#62776d"/><path id="heater-bars" d="M37 152 V169 M44 152 V169 M51 152 V169 M57 152 V169" stroke="#87958e" stroke-width="2.5"/><circle id="heater-led" cx="58" cy="150" r="2" fill="#87958e"/>
+<circle cx="290" cy="101" r="24" fill="#e8eeed" stroke="#5d7973" stroke-width="2"/><g id="fan" fill="#87958e"><path d="M290 101 Q278 78 290 80 Q308 79 290 101"/><path d="M290 101 Q278 78 290 80 Q308 79 290 101" transform="rotate(120 290 101)"/><path d="M290 101 Q278 78 290 80 Q308 79 290 101" transform="rotate(240 290 101)"/></g><circle cx="290" cy="101" r="4" fill="#45685e"/><path id="air" d="M261 90 H236 M258 101 H225 M261 112 H236" stroke="#3a8fc1" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4" opacity="0"/>
+<path d="M39 89 H218 M84 89 V99 M150 89 V99 M216 89 V99" fill="none" stroke="#4b8297" stroke-width="3" stroke-linecap="round"/>
+<g id="water" fill="#309ed4"><path d="M77 106 q-5 8 0 9 q5-1 0-9 M89 110 q-5 8 0 9 q5-1 0-9 M143 106 q-5 8 0 9 q5-1 0-9 M155 110 q-5 8 0 9 q5-1 0-9 M209 106 q-5 8 0 9 q5-1 0-9 M221 110 q-5 8 0 9 q5-1 0-9"/></g>
+<rect x="118" y="38" width="124" height="29" rx="5" fill="#1c3942" stroke="#5d7973" stroke-width="1.5"/><text id="scene-temp" x="151" y="56" fill="#ffe2a3" font-family="system-ui" font-weight="bold" font-size="12" text-anchor="middle">34 °C</text><path d="M180 44 V61" stroke="#7a9d9b"/><text id="scene-humidity" x="211" y="56" fill="#b0e4ff" font-family="system-ui" font-weight="bold" font-size="12" text-anchor="middle">25 %</text>
+<path d="M17 203 H343" stroke="#37675c" stroke-width="4"/>
+<text x="180" y="222" text-anchor="middle" font-size="10" fill="#284a40" font-family="system-ui">Control ambiental · modelo simulado</text>
+</svg>
+<div class="control"><label for="temperature">Temperatura</label><output id="temp-value" for="temperature">34 °C</output></div><input id="temperature" type="range" min="0" max="50" step="1" value="34"><div class="scale"><span>0 °C</span><span>15 °C</span><span>30 °C</span><span>50 °C</span></div>
+<div class="control"><label for="humidity">Humedad del suelo</label><output id="humidity-value" for="humidity">25 %</output></div><input id="humidity" type="range" min="0" max="100" step="1" value="25"><div class="scale"><span>0 % · Seco</span><span>40 %</span><span>100 %</span></div>
+<div class="states" role="status" aria-live="polite"><div class="state" id="vent-state"><span><i class="dot"></i>Ventilación</span><strong>Activada</strong></div><div class="state" id="heat-state"><span><i class="dot"></i>Calefacción</span><strong>Desactivada</strong></div><div class="state" id="water-state"><span><i class="dot"></i>Riego</span><strong>Activado</strong></div></div>
+</section>
+<section class="panel" aria-label="Código Python">
+<div class="control" style="margin-top:0"><strong>Código Python</strong><button id="reset" type="button">Restablecer</button></div>
+<pre class="code" aria-label="Código Python con bloques ejecutados resaltados"><code><span>temperatura = float(input("Temperatura: "))</span><span>humedad = float(input("Humedad: "))</span><span> </span><span>if 0 &lt;= humedad &lt;= 100:</span><span class="comment">    # Control de temperatura</span><span data-temp="hot">    if temperatura &gt; 30:</span><span data-temp="hot">        print("Activar ventilación")</span><span data-temp="cold">    elif temperatura &lt; 15:</span><span data-temp="cold">        print("Activar calefacción")</span><span data-temp="normal">    else:</span><span data-temp="normal">        print("Temperatura adecuada")</span><span> </span><span class="comment">    # Control de humedad</span><span data-water="dry">    if humedad &lt; 40:</span><span data-water="dry">        print("Activar riego")</span><span data-water="wet">    else:</span><span data-water="wet">        print("Desactivar riego")</span><span>else:</span><span>    print("ERROR: humedad incorrecta")</span></code></pre>
+<p class="muted" id="reason">Se ejecuta un bloque de temperatura y otro de humedad.</p>
+</section></div>
+</main><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const t=el('temperature'),h=el('humidity');
+function state(id,on,feminine){const node=el(id);node.classList.toggle('on',on);node.querySelector('strong').textContent=on?(feminine?'Activada':'Activado'):(feminine?'Desactivada':'Desactivado');}
+function actualizar(){
+ const temp=Number(t.value),hum=Number(h.value),hot=temp>30,cold=temp<15,dry=hum<40;
+ const branch=hot?'hot':cold?'cold':'normal';
+ el('temp-value').textContent=el('scene-temp').textContent=temp+' °C';
+ el('humidity-value').textContent=el('scene-humidity').textContent=hum+' %';
+ state('vent-state',hot,true);state('heat-state',cold,true);state('water-state',dry,false);
+ el('fan').classList.toggle('active',hot);el('fan').setAttribute('fill',hot?'#3478ad':'#87958e');el('air').setAttribute('opacity',hot?'1':'0');
+ el('heater-glow').setAttribute('opacity',cold?'1':'0');el('heater-bars').setAttribute('stroke',cold?'#e98a2d':'#87958e');el('heater-led').setAttribute('fill',cold?'#f8aa36':'#87958e');
+ el('water').setAttribute('opacity',dry?'1':'0');el('wet-soil').setAttribute('opacity',String(.1+hum/150));
+ document.querySelectorAll('[data-temp]').forEach(n=>n.classList.toggle('active',n.dataset.temp===branch));
+ document.querySelectorAll('[data-water]').forEach(n=>n.classList.toggle('active',n.dataset.water===(dry?'dry':'wet')));
+ el('reason').textContent=(hot?`${temp} > 30 → True`:cold?`${temp} > 30 → False; ${temp} < 15 → True`:`${temp} > 30 → False; ${temp} < 15 → False`)+`. ${hum} < 40 → ${dry?'True':'False'}.`;
+}
+t.addEventListener('input',actualizar);h.addEventListener('input',actualizar);el('reset').addEventListener('click',()=>{t.value=34;h.value=25;actualizar()});actualizar();
+</script></body></html>

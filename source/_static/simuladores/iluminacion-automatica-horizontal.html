@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de iluminación automática</title>
+<style>
+:root { color-scheme: light dark; --bg:#fff; --fg:#17283c; --muted:#52647a; --line:#d6dfe8; --panel:#f3f6fa; --active:#e1f3eb; --accent:#12694c; }
+@media (prefers-color-scheme:dark) { :root { --bg:#182331; --fg:#e8eef5; --muted:#b3c2d1; --line:#425366; --panel:#233344; --active:#244b40; --accent:#93e5c4; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 system-ui,sans-serif; }
+main { max-width:none; margin:0; padding:8px; }
+h1 { font-size:1.35rem; margin:0 0 4px; } p { margin:0 0 12px; } .muted { color:var(--muted); font-size:.86rem; }
+.layout { display:grid; grid-template-columns:minmax(0, 0.9fr) minmax(0, 1.1fr); gap:10px; align-items:start; }
+.panel { min-width:0; border:1px solid var(--line); border-radius:12px; padding:10px; }
+svg { display:block; width:100%; height:auto; border-radius:8px; }
+.control { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-top:12px; font-weight:600; }
+output { font-size:1.35rem; font-variant-numeric:tabular-nums; } input[type=range] { width:100%; margin:12px 0 4px; accent-color:var(--accent); cursor:pointer; }
+.scale { display:flex; justify-content:space-between; color:var(--muted); font-size:.78rem; }
+.status { background:var(--panel); padding:12px; border-radius:8px; margin-top:14px; } .status strong { display:block; color:var(--accent); margin-top:3px; }
+.code { font:clamp(11px, 1.65vw, 13px)/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; overflow-x:auto; background:var(--panel); border-radius:8px; padding:8px 0; margin:8px 0; }
+.code span { display:block; padding:2px 8px; border-left:3px solid transparent; min-width:0; }
+.code code { white-space:inherit; font:inherit; }
+.code span.active { background:var(--active); border-left-color:var(--accent); font-weight:600; }
+button { font:inherit; font-size:.85rem; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:7px; padding:5px 9px; cursor:pointer; }
+button:focus-visible,input:focus-visible { outline:3px solid #3478c4; outline-offset:3px; }
+@media (max-width: 480px) { .layout { grid-template-columns:minmax(0, 1fr); } main { padding:6px; } .code { font-size:12px; } }
+</style>
+</head>
+<body>
+<main>
+<!--<h1>Iluminación automática</h1>-->
+<p class="muted">Mueve el deslizador para comprobar qué condición se cumple y qué acción realiza el sistema.</p>
+<div class="layout">
+<section class="panel" aria-label="Simulación de la habitación">
+<svg viewBox="0 0 340 200" role="img" aria-labelledby="scene-title scene-desc">
+<title id="scene-title">Habitación con iluminación automática</title><desc id="scene-desc">La luz de la ventana y de la lámpara cambian con la luminosidad seleccionada.</desc>
+<rect x="10" y="8" width="320" height="183" rx="8" fill="#17283c"/>
+<rect id="ambient" x="11" y="9" width="318" height="181" rx="7" fill="#f3d9a1" opacity=".15"/>
+<rect x="29" y="30" width="112" height="91" rx="3" fill="#071729" stroke="#8c9cab" stroke-width="5"/>
+<rect id="sky" x="31" y="32" width="108" height="87" fill="#82c7ee" opacity=".2"/>
+<circle id="sun" cx="61" cy="54" r="11" fill="#e1e9f2" opacity=".65"/>
+<path d="M85 31 V120 M30 75 H140" stroke="#8c9cab" stroke-width="4"/>
+<path d="M11 151 H329 V190 H11 Z" fill="#806b56" opacity=".8"/>
+<path d="M248 9 V40" stroke="#94a3b8" stroke-width="3"/>
+<path id="beam" d="M221 62 L171 151 H325 L275 62 Z" fill="#fbd45a" opacity=".33"/>
+<circle id="glow" cx="248" cy="61" r="19" fill="#fde68a" opacity=".8"/>
+<path d="M221 56 L232 39 H264 L275 56 Z" fill="#64748b" stroke="#94a3b8"/>
+<ellipse id="bulb" cx="248" cy="58" rx="27" ry="5" fill="#fcd34d"/>
+<rect x="181" y="136" width="112" height="11" rx="2" fill="#ae9170"/>
+<path d="M190 147 V179 M283 147 V179" stroke="#ae9170" stroke-width="6"/>
+<rect x="211" y="112" width="51" height="25" rx="3" fill="#334155" stroke="#94a3b8"/>
+<rect x="217" y="117" width="39" height="15" rx="2" fill="#3478c4"/>
+<text id="sensor-text" x="236.5" y="128" font-size="9" text-anchor="middle" fill="white" font-family="monospace">20</text>
+<g transform="translate(157 94)"><rect width="22" height="31" rx="3" fill="#64748b"/><circle cx="11" cy="10" r="5" fill="#d7a341"/><circle cx="11" cy="24" r="2" fill="#22c55e"/></g>
+</svg>
+<div class="control"><label for="light">Luminosidad ambiental</label><output id="value" for="light">20 %</output></div>
+<input id="light" type="range" min="0" max="100" step="1" value="20">
+<div class="scale"><span>0 · Oscuridad</span><span>100 · Luz</span></div>
+<div class="status" role="status" aria-live="polite"><span class="muted">Acción del sistema</span><strong id="action">Encender iluminación</strong><span id="reason" class="muted">20 &lt; 30 → True</span></div>
+</section>
+<section class="panel" aria-label="Código Python">
+<div class="control" style="margin-top:0"><strong>Código Python</strong><button id="reset" type="button">Restablecer</button></div>
+<pre class="code" aria-label="Código con el bloque ejecutado resaltado"><code><span>luminosidad = int(input("Nivel: "))</span><span> </span><span>if luminosidad &lt; 0 or luminosidad &gt; 100:</span><span>    print("ERROR: valor incorrecto")</span><span> </span><span data-branch="0">elif luminosidad &lt; 30:</span><span data-branch="0">    print("Encender iluminación")</span><span> </span><span data-branch="1">elif luminosidad &lt; 60:</span><span data-branch="1">    print("Encender iluminación de apoyo")</span><span> </span><span data-branch="2">else:</span><span data-branch="2">    print("Apagar iluminación")</span></code></pre>
+<p class="muted">El bloque resaltado indica la rama seleccionada. El deslizador solo admite valores válidos entre 0 y 100.</p>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const slider = el('light');
+function actualizar() {
+  const luz = Number(slider.value);
+  const rama = luz < 30 ? 0 : luz < 60 ? 1 : 2;
+  const acciones = ['Encender iluminación','Encender iluminación de apoyo','Apagar iluminación'];
+  el('value').textContent = luz + ' %';
+  el('action').textContent = acciones[rama];
+  el('reason').textContent = rama === 0 ? `${luz} < 30 → True` : rama === 1 ? `${luz} < 30 → False; ${luz} < 60 → True` : `${luz} < 30 → False; ${luz} < 60 → False`;
+  el('ambient').setAttribute('opacity', luz / 130);
+  el('sky').setAttribute('opacity', luz / 100);
+  el('sun').setAttribute('r', luz >= 60 ? 15 : 11);
+  el('sun').setAttribute('fill', luz >= 60 ? '#fbd45a' : '#e1e9f2');
+  el('sun').setAttribute('opacity', luz >= 60 ? 1 : .65);
+  el('beam').setAttribute('opacity', [.33,.15,0][rama]);
+  el('glow').setAttribute('opacity', [.8,.35,0][rama]);
+  el('bulb').setAttribute('fill', ['#fcd34d','#e2cb8b','#64748b'][rama]);
+  el('sensor-text').textContent = luz;
+  document.querySelectorAll('[data-branch]').forEach(line => line.classList.toggle('active', Number(line.dataset.branch) === rama));
+}
+slider.addEventListener('input', actualizar);
+el('reset').addEventListener('click', () => { slider.value = 20; actualizar(); });
+actualizar();
+</script>
+</body>
+</html>
