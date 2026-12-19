@@ -19,7 +19,7 @@ Python y ESP32 - Laboratorio de Robótica
    :maxdepth: 2
    :caption: Recursos adicionales:
 
-   Ejercicios <ejercicios>
+   Solucionario <ejercicios>
    Apéndice <apendice>
    
 

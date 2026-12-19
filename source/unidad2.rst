@@ -1005,7 +1005,7 @@ Realiza cada ejercicio en un archivo ``.py`` independiente. Utiliza nombre de va
 
   **U02-07. Media de tres mediciones**
   
-  Solicita tres valores de temperaturas registrados por un sensor. Calcula la media de las trees mediciones y muestra un informe que incluya los valores originales y la media redondeada a dos decimales.
+  Solicita tres valores de temperaturas registrados por un sensor. Calcula la media de las tres mediciones y muestra un informe que incluya los valores originales y la media redondeada a dos decimales.
 
 .. container:: bloque-didactico bloque-actividad
 

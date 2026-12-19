@@ -294,6 +294,17 @@ tbody tr:last-child td {
     --borde: #8854a0;
 }
 
+/* ejercicio propuesto básico */
+.rst-content .bloque-ejercicio-basico {
+    --fondo: #f4f7f3;
+    --borde: #4db934;
+}
+
+/* ejercicio propuesto intermedio */
+.rst-content .bloque-ejercicio-intermedio {
+    --fondo: #f6c8cb;
+    --borde: #f71928;
+}
 
 /* =========================================
    COMPARACIÓN DE CÓDIGO EN DOS COLUMNAS

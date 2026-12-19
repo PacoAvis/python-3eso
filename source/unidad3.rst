@@ -1047,3 +1047,119 @@ Diagrama de flujo
             new ResizeObserver(ajustar).observe(contenido);
         ">
     </iframe>
+
+
+Ejercicios propuestos
+-----------------------
+Realiza cada ejercicio en un archivo ``.py`` independiente. Utiliza nombre de variables descriptivos, organiza el código mediante comentarios y muestra los resultados acompañados de sus unidades cuando corresponda.
+
+.. tip:: Plantilla básica de un programa:
+
+  .. code-block:: python
+
+    # Nombre y descripción del programa
+
+    # Constantes
+
+    # Entrada de datos
+
+    # Procesamiento de la información
+
+    # Salida de resultados
+
+.. container:: bloque-didactico bloque-ejercicio-basico
+
+  **U03-01. Positivo, negativo o cero**
+  
+  Solicita un número al usuario e indica si es positivo, negativo o igual a cero.
+
+.. container:: bloque-didactico bloque-ejercicio-basico
+
+  **U03-02. Mayor de dos números**
+  
+  Solicita dos números y muestra cuál es el mayor. Si ambos son iguales, indícalo también.
+
+.. container:: bloque-didactico bloque-ejercicio-basico
+
+ **U03-03. Múltiplos de 5**
+  
+  Solicita un número entero y determina si es múltiplo de cinco.
+
+.. container:: bloque-didactico bloque-ejercicio-basico
+
+ **U03-04. Clasificación de calificaciones**
+  
+  Solicita una calificación numérica entre 0 y 10. Clasifícala como insuficiente (menos de 5), suficiente (desde 5 hasta menos de 6), bien (desde 6 hasta menos de 7), notable (desde 7 hasta menos de 9) o sobresaliente (desde 9 hasta 10). Detecta las calificaciones fuera del intervalo.
+
+.. container:: bloque-didactico bloque-ejercicio-basico
+  
+ **U03-05. Semáforo inteligente**
+  
+  Solicita el color de un semáforo. Si es rojo, muestra «Detenerse»; si es amarillo, «Precaución»; si es verde, «Avanzar». Informa de cualquier color no reconocido. Utiliza los nombres de los colores en minúsculas.
+
+.. container:: bloque-didactico bloque-ejercicio-intermedio
+  
+ **U03-06. Mayor de tres números**
+  
+  Solicita tres números y muestra el valor del mayor utilizando estructuras condicionales. El programa debe funcionar correctamente cuando dos o tres valores sean iguales. No utilices la función max().
+
+.. container:: bloque-didactico bloque-ejercicio-intermedio
+  
+ **U03-07. Calculadora interactiva**
+  
+  Solicita dos números y muestra un menú para seleccionar suma, resta, multiplicación o división. Realiza la operación seleccionada. Controla las opciones incorrectas y evita la división entre cero.
+
+.. container:: bloque-didactico bloque-ejercicio-intermedio
+  
+ **U03-08. Tienda de componentes electrónicos**
+  
+  Solicita el importe de una compra. Aplica un descuento del 5 % si alcanza 50 euros, del 10 % si alcanza 100 euros y del 15 % si alcanza 200 euros. Los descuentos no son acumulables. Muestra el importe original, el descuento y el precio final. Rechaza los importes negativos.
+
+.. container:: bloque-didactico bloque-ejercicio-intermedio
+  
+ **U03-09. Control de acceso al laboratorio**
+  
+  Solicita un código de acceso y pregunta si el usuario dispone de autorización. Permite el acceso únicamente si introduce el código ficticio «ESP32» y confirma su autorización mediante «s». En caso contrario, indica qué requisito no se cumple. Se trata de una simulación.
+
+.. container:: bloque-didactico bloque-ejercicio-intermedio
+  
+ **U03-10. Sistema de refrigeración**
+  
+  Solicita la temperatura de un dispositivo. Si es inferior a 35 °C, mantén el ventilador apagado; desde 35 hasta menos de 50 °C, actívalo a velocidad baja; desde 50 hasta menos de 70 °C, a velocidad alta; a partir de 70 °C, muestra una orden de apagado de emergencia. Los umbrales son ficticios.
+
+.. container:: bloque-didactico bloque-ejercicio-intermedio
+  
+ **U03-11. Alarma de seguridad**
+  
+  Solicita el estado de un sensor de movimiento, un sensor de apertura de puerta y el estado de activación de la alarma. Representa cada estado mediante un número 0 o 1 y comprueba su validez. Activa la alarma únicamente si está armada y al menos uno de los sensores detecta una incidencia.
+
+.. container:: bloque-didactico bloque-ejercicio-intermedio
+  
+ **U03-12. Depósito de agua automático**
+  
+  Solicita la capacidad máxima de un depósito y la cantidad de agua que contiene. Comprueba que la capacidad es positiva y que el volumen es válido. Calcula el porcentaje de llenado. Activa la bomba si el nivel es inferior al 20 %, mantenla apagada en los demás casos y genera un aviso de depósito casi lleno si el nivel alcanza el 95 %.
+
+.. container:: bloque-didactico bloque-reto
+  
+ **U03-13. Robot autónomo: evita obstáculos**
+  
+  Solicita tres distancias en centímetros: frontal, izquierda y derecha. Rechaza las distancias negativas. Si la distancia frontal es de al menos 20 cm, ordena avanzar. En caso contrario, gira hacia el lateral que disponga de más espacio siempre que tenga al menos 20 cm libres. Si ambos laterales tienen la misma distancia suficiente, prioriza la derecha. Si ninguno tiene espacio suficiente, detén el robot.
+
+.. container:: bloque-didactico bloque-reto
+  
+ **U03-14. Aparcamiento inteligente**
+  
+  Solicita el número total de plazas, el número de plazas ocupadas y si un vehículo desea entrar o salir. Valida los datos. Autoriza la entrada si quedan plazas libres y la salida si existe al menos una plaza ocupada. Actualiza la ocupación cuando la operación sea posible y muestra el número de plazas libres y el porcentaje de ocupación final.
+
+.. container:: bloque-didactico bloque-reto
+  
+ **U03-15. Invernadero inteligente avanzado**
+  
+  Solicita la temperatura, humedad del suelo, luminosidad ambiental y si el depósito de agua contiene agua. Utiliza escalas de 0 a 100 para humedad y luminosidad, y 0 o 1 para la disponibilidad de agua. Valida estos datos. Activa la ventilación por encima de 30 °C, la calefacción por debajo de 15 °C y la iluminación por debajo del 30 %. Activa el riego por debajo del 40 % de humedad únicamente si hay agua disponible; en caso contrario, genera un aviso. Muestra el estado de todos los actuadores.
+
+.. container:: bloque-didactico bloque-reto
+  
+ **U03-16. Rescate en Marte**
+  
+  Un robot debe desplazarse hasta un vehículo averiado y regresar a la base. Solicita la distancia de ida, la velocidad, el nivel de batería, el consumo por metro y si el camino está libre. Supón que el regreso tiene la misma longitud que la ida. Valida los datos, calcula la distancia total, el tiempo y la batería restante. Autoriza el rescate únicamente si el camino está libre y la batería prevista al finalizar es de al menos el 15 %. Informa de todos los motivos que impidan realizar la misión.
+
